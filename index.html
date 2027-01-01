@@ -53,7 +53,7 @@ function render(){const q=$('search').value.toLowerCase();
  $('cats').innerHTML=cats.map(c=>`<span class="chip ${c==cat?'on':''}" data-c="${c}">${c}</span>`).join('');
  $('grid').innerHTML=TOOLS.filter(t=>(cat=='All'||t.cat==cat)&&(t.name+' '+t.desc).toLowerCase().includes(q))
  .map(t=>`<div class="card" onclick="openToolPage('${t.name.replace(/'/g,"\\'")}')"><div class="cat">${t.cat}</div><h3>${t.name}</h3><p>${t.desc}</p></div>`).join('')||'<p>No tool found.</p>'}
-$('search').oninput=render;render();authUI();if(location.hash.startsWith('#/tool/'))dispatchEvent(new HashChangeEvent('hashchange'));
+$('search').oninput=render;render();authUI();var pm=location.pathname.match(/^\/tools\/([^\/]+)\/?$/);if(pm){var pt=TOOLS.find(x=>slug(x.name)==pm[1]);if(pt)openToolPage(pt.name,false)}else if(location.hash.startsWith('#/tool/'))dispatchEvent(new HashChangeEvent('hashchange'));
 function get(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
 async function fetchData(){const u=$('url').value.trim();if(!u)throw new Error('Type a website first.');
  const r=await fetch('/api/analyze?url='+encodeURIComponent(u));const j=await r.json();if(!r.ok)throw new Error(j.error||'Fetch failed');return j}
