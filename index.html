@@ -22,17 +22,17 @@ footer{color:var(--mut);border-top:1px solid var(--line);padding:24px;text-align
 <header><div class="logo">Website <span>Analyzer</span> Software</div><nav><a href="#tools">Tools</a><a href="#how">How it works</a><a href="#about">About</a></nav>
 <span style="flex:1"></span><label>Mode <select id="mode"><option>Simple</option><option>Advanced</option></select></label><span id="who"></span><button id="authBtn">Log in / Sign up</button></header>
 <main>
-<p class="cat">128 live tools · measured vs estimate labelled</p>
+<p class="cat">128 live tools · no login needed · measured vs estimate labelled</p>
 <h1>Analyze any website, in simple words.</h1>
 <p class="sub">Type a website, pick a tool, get a clear answer. Beginner Simple mode is on by default; Advanced mode shows every detail. Exact private traffic or income of another site is only known to its owner — estimates here are labelled Estimate.</p>
 <div class="bar"><input id="url" placeholder="example.com" value="example.com"><button id="runMain">Analyze website</button></div>
 <div id="result"></div>
 <h2 id="tools">All tools</h2><input id="search" placeholder="Search tools..." style="width:100%">
 <div class="chips" id="cats"></div><div class="grid" id="grid"></div>
-<section class="panel" id="how"><h2>How it works</h2><p class="sub">1. Log in (free, saved in your browser). 2. Type a website. 3. Pick any tool. 4. Read the simple verdict, then do the next action. Measured = fetched live from the site. Estimate = a model guess, never exact.</p></section>
+<section class="panel" id="how"><h2>How it works</h2><p class="sub">1. Type a website. 2. Pick any tool. 3. Read the simple verdict, then do the next action. Measured = fetched live from the site. Estimate = a model guess, never exact.</p></section>
 <section class="panel" id="about"><h2>About</h2><p class="sub">Website Analyzer Software: traffic and keyword estimates, SEO and site checkers, AI Analyzer, AI Detector, domain tools, competitor and backlink signals. AI tools use your own API key if you add one in AI Connections; without a key they use local signals and never fake an AI result. Blocked here: exact private traffic/revenue, full backlink index, CrUX field data — these need paid APIs or owner access.</p></section>
 </main><footer>Website Analyzer Software · Measured facts and estimates are labelled separately.</footer>
-<div class="modal" id="modal"><div class="box"><h2 id="authTitle">Log in to run tools</h2><p class="sub">Front page and menu are open. Login is required to run tools. Account stays in this browser.</p>
+<div class="modal" id="modal"><div class="box"><h2 id="authTitle">Optional account</h2><p class="sub">No login needed to analyze. Account is optional and stays in this browser.</p>
 <input id="email" type="email" placeholder="Email"><input id="pass" type="password" placeholder="Password (6+ characters)">
 <button id="doAuth" style="width:100%">Continue</button><p id="authMsg" class="sub"></p><button class="ghost" onclick="modal.classList.remove('open')" style="width:100%">Close</button></div></div>
 <script>
@@ -58,7 +58,7 @@ function get(o,p){return p.split('.').reduce((a,k)=>a==null?a:a[k],o)}
 async function fetchData(){const u=$('url').value.trim();if(!u)throw new Error('Type a website first.');
  const r=await fetch('/api/analyze?url='+encodeURIComponent(u));const j=await r.json();if(!r.ok)throw new Error(j.error||'Fetch failed');return j}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-async function runTool(name){if(!user())return needLogin(name);const t=TOOLS.find(x=>x.name==name);
+async function runTool(name){const t=TOOLS.find(x=>x.name==name);
  $('result').innerHTML=`<div class="panel"><h2>${t.name}</h2><p class="sub">Working...</p></div>`;scrollTo({top:0,behavior:'smooth'});
  try{
   if(name=='AI Detector'||name=='Content Analyzer'){return textTool(t)}
