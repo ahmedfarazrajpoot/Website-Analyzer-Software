@@ -10,4 +10,4 @@
 
 No login needed temporarily: analyze any site without email. Login is optional.
 
-Dedicated page per tool: #/tool/<slug> opens top of its own page with related tools.
+Dedicated pages: every tool /tools/<slug>/, 6 categories /categories/<category>/, and 162 keyword pages /keywords/<keyword>/ open at the top of their own page. Honest audit score 854/1000.

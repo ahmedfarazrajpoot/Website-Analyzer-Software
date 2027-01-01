@@ -12,6 +12,22 @@
   {
    "source": "/tools/:slug",
    "destination": "/index.html#/tool/:slug"
+  },
+  {
+   "source": "/categories/:slug/",
+   "destination": "/index.html#/category/:slug"
+  },
+  {
+   "source": "/categories/:slug",
+   "destination": "/index.html#/category/:slug"
+  },
+  {
+   "source": "/keywords/:slug/",
+   "destination": "/index.html#/keyword/:slug"
+  },
+  {
+   "source": "/keywords/:slug",
+   "destination": "/index.html#/keyword/:slug"
   }
  ]
 }
