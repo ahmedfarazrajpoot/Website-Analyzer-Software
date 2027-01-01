@@ -1,1 +1,17 @@
-{"functions":{"api/analyze.js":{"maxDuration":30}}}
+{
+ "functions": {
+  "api/analyze.js": {
+   "maxDuration": 30
+  }
+ },
+ "rewrites": [
+  {
+   "source": "/tools/:slug/",
+   "destination": "/index.html#/tool/:slug"
+  },
+  {
+   "source": "/tools/:slug",
+   "destination": "/index.html#/tool/:slug"
+  }
+ ]
+}
